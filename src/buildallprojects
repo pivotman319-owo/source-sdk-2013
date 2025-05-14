@@ -24,9 +24,8 @@ fi
 solution_out="_vpc_/sdk_everything"
 build_dir="${solution_out}_$BUILD_MODE"
 
-if [[ ! -e "$build_dir/build.ninja" ]]; then
-    devtools/bin/vpc /hl2mp /tf /linux64 /ninja /define:SOURCESDK +everything /nosrcctl /mksln "$solution_out"
-fi
+if [[ ! -e "$solution_out.ninja" ]]; then
+    devtools/bin/vpc /hl2 /lostcoast /episodic /hl2mp /tf /linux64 /ninja /define:SOURCESDK +everything /mksln "$solution_out"
 
 # Remove some unsupported clang commands.
 sed -i 's/-fpredictive-commoning//g; s/-fvar-tracking-assignments//g' "$build_dir/compile_commands.json"
